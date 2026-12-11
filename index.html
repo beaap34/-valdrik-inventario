@@ -1,125 +1,20 @@
-
 <!doctype html>
 <html lang="pt-BR">
 <head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <meta name="theme-color" content="#101512" />
-  <title>VALDRIK • Inventário do Clã</title>
-  <link rel="stylesheet" href="style.css" />
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#101512">
+<title>Clã Valdrik</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@500;600;700&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#0c120e;--panel:#151f18;--line:#354438;--gold:#c5a66a;--text:#f0ecdf;--muted:#a6b0a3}*{box-sizing:border-box}body{margin:0;min-height:100vh;color:var(--text);font-family:Inter,Arial,sans-serif;background:radial-gradient(ellipse at 50% 25%,#26392b 0,transparent 48%),linear-gradient(145deg,#0b100d,#111a13 55%,#0b100d)}a{color:inherit;text-decoration:none}.top{height:82px;display:flex;align-items:center;justify-content:space-between;padding:0 clamp(20px,6vw,90px);border-bottom:1px solid #35443899;background:#0b100dcc;backdrop-filter:blur(12px)}.brand{display:flex;align-items:center;gap:13px}.rune{font:42px Cinzel;color:var(--gold)}.brand b{display:block;font:700 19px Cinzel;letter-spacing:4px}.brand small{display:block;color:var(--gold);font-size:9px;letter-spacing:2.5px;margin-top:4px}.topnote{font-size:10px;letter-spacing:2px;color:var(--muted)}main{min-height:calc(100vh - 82px);display:flex;align-items:center;justify-content:center;padding:65px 22px 80px}.wrap{width:min(100%,1000px);text-align:center}.sigil{font:clamp(72px,12vw,120px) Cinzel;color:#c5a66a22;line-height:1;margin-bottom:-10px}.eyebrow{font-size:10px;letter-spacing:4px;color:var(--gold);font-weight:700}.hero h1{font:600 clamp(42px,8vw,82px) Cinzel;margin:16px 0 13px;letter-spacing:5px;text-shadow:0 8px 35px #0009}.hero p{max-width:600px;margin:0 auto;color:#bdc5b9;font-size:14px;line-height:1.8}.ornament{display:flex;align-items:center;justify-content:center;gap:15px;margin:30px auto 36px;color:var(--gold);font:18px Cinzel}.ornament:before,.ornament:after{content:"";width:95px;height:1px;background:linear-gradient(90deg,transparent,var(--gold))}.ornament:after{transform:scaleX(-1)}.nav{display:grid;grid-template-columns:repeat(4,1fr);gap:13px;margin:0 auto;max-width:900px}.tile{min-height:150px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:12px;padding:22px 14px;border:1px solid #53634f;background:linear-gradient(145deg,#1b2a20dd,#111a14ee);border-radius:7px;transition:.2s;position:relative;overflow:hidden}.tile:before{content:"";position:absolute;inset:5px;border:1px solid #c5a66a24;pointer-events:none}.tile:hover{transform:translateY(-4px);border-color:var(--gold);background:linear-gradient(145deg,#263a2b,#172219);box-shadow:0 15px 35px #0005}.ico{font:30px Cinzel;color:var(--gold)}.tile strong{font:600 14px Cinzel;letter-spacing:1.5px}.tile small{font-size:10px;color:var(--muted);letter-spacing:.4px}.motto{margin-top:45px;color:#899587;font-size:10px;letter-spacing:2.5px}.foot{margin-top:18px;color:#647164;font-size:9px;letter-spacing:1px}@media(max-width:650px){.top{height:70px}.topnote{display:none}main{min-height:calc(100vh - 70px);padding:48px 18px}.nav{grid-template-columns:repeat(2,1fr);gap:10px}.tile{min-height:130px}.hero h1{letter-spacing:2px}.hero p{font-size:13px}.motto{line-height:1.8;margin-top:32px}}@media(max-width:360px){.tile strong{font-size:12px}.tile small{font-size:9px}}
+</style>
 </head>
 <body>
-  <header class="topbar">
-    <div class="brand">
-      <span class="rune">ᚠ</span>
-      <div>
-        <strong>VALDRIK</strong>
-        <small>INVENTÁRIO DO CLÃ</small>
-      </div>
-    </div>
-    <div class="top-actions">
-      <span id="connection" class="status">Modo demonstração</span>
-      <button id="loginOpen" class="button ghost">Área responsável</button>
-    </div>
-  </header>
-
-  <main>
-    <section class="hero">
-      <div>
-        <p class="eyebrow">REGISTRO DE RECURSOS</p>
-        <h1>Estoque do <em>Clã</em></h1>
-        <p class="sub">Controle centralizado dos recursos e suprimentos Valdrik.</p>
-      </div>
-      <div class="hero-mark">ᛉ</div>
-    </section>
-
-    <section class="stats" id="stats"></section>
-
-    <section class="toolbar">
-      <div>
-        <h2>Inventário</h2>
-        <p id="itemCount">39 itens cadastrados</p>
-      </div>
-      <div class="filters">
-        <input id="search" type="search" placeholder="Buscar item..." />
-        <select id="category">
-          <option value="">Todas as categorias</option>
-        </select>
-      </div>
-    </section>
-
-    <div id="inventory" class="inventory"></div>
-
-    <section class="toolbar">
-      <div>
-        <h2>Itens necessários</h2>
-        <p>Lista de recursos que o clã precisa arrecadar.</p>
-      </div>
-    </section>
-
-    <div id="neededPublic" class="inventory">
-      <p>Carregando itens necessários...</p>
-    </div>
-
-    <p class="footnote">
-      Visualização pública • Alterações somente por responsáveis autorizados
-    </p>
-  </main>
-
-  <dialog id="authDialog">
-    <form method="dialog" class="dialog-head">
-      <div>
-        <p class="eyebrow">ACESSO RESTRITO</p>
-        <h2>Área responsável</h2>
-      </div>
-      <button class="x" aria-label="Fechar">×</button>
-    </form>
-
-    <div id="authForms">
-      <label>
-        E-mail
-        <input id="email" type="email" autocomplete="username" placeholder="seu@email.com" />
-      </label>
-
-      <label>
-        Senha
-        <input id="password" type="password" autocomplete="current-password" placeholder="Sua senha" />
-      </label>
-
-      <button id="signIn" class="button primary full">Entrar</button>
-      <button id="signUp" class="button ghost full">Criar primeiro acesso</button>
-      <button id="reset" class="link-button">Esqueci minha senha</button>
-
-      <p class="hint">
-        O primeiro responsável precisa concluir a configuração inicial descrita no guia. Não compartilhe sua senha.
-      </p>
-    </div>
-
-    <div id="adminPanel" hidden>
-      <div class="admin-head">
-        <span id="userEmail"></span>
-        <button id="signOut" class="button ghost">Sair</button>
-      </div>
-
-      <p id="roleLabel" class="hint"></p>
-
-      <div id="adminTools" hidden>
-        <h3>Atualizar quantidades</h3>
-        <p class="hint">Edite o campo e salve. Os membros verão a atualização após sincronizar.</p>
-        <div id="editList" class="edit-list"></div>
-
-        <h3>Autorizar responsável</h3>
-        <label>
-          E-mail da conta já cadastrada
-          <input id="grantEmail" type="email" placeholder="responsavel@email.com" />
-        </label>
-        <button id="grantRole" class="button primary full">Autorizar como responsável</button>
-      </div>
-    </div>
-
-    <p id="message" class="message" role="status"></p>
-  </dialog>
-
-  <script type="module" src="app.js"></script>
-</body>
-</html>
+<header class="top"><a class="brand" href="index.html"><span class="rune">ᚠ</span><span><b>VALDRIK</b><small>CLÃ • HONRA • LEGADO</small></span></a><span class="topnote">FORÇA • LEALDADE • UNIÃO</span></header>
+<main><div class="wrap"><div class="sigil">ᛉ</div><section class="hero"><div class="eyebrow">BEM-VINDO AO NOSSO TERRITÓRIO</div><h1>CLÃ VALDRIK</h1><p>Um só clã. Uma só força. Um legado construído por todos.</p></section><div class="ornament">ᚷ</div>
+<nav class="nav" aria-label="Menu principal">
+<a class="tile" href="bau.html#login"><span class="ico">ᛟ</span><strong>LOGIN</strong><small>Acesse sua conta</small></a>
+<a class="tile" href="admin.html"><span class="ico">ᚨ</span><strong>GERENCIAMENTO</strong><small>Área de responsáveis</small></a>
+<a class="tile" href="admin.html#members"><span class="ico">ᛞ</span><strong>MEMBROS</strong><small>Organização do clã</small></a>
+<a class="tile" href="bau.html"><span class="ico">ᛃ</span><strong>BAÚ</strong><small>Inventário e recursos</small></a>
+</nav><div class="motto">LEALDADE NÃO SE PROMETE. SE DEMONSTRA.</div><div class="foot">CLÃ VALDRIK • UM LEGADO, UMA HISTÓRIA</div></div></main>
+</body></html>
