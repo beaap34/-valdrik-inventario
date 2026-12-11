@@ -1,0 +1,38 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#101512"><title>Baú • Clã Valdrik</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header class="topbar">
+  <a class="brand" href="index.html"><span class="rune">ᚠ</span><span><strong>CLÃ VALDRIK</strong><small>BAÚ DO CLÃ</small></span></a>
+  <div class="top-actions"><span id="connection" class="status">Conectando…</span><button id="loginOpen" class="button primary">Entrar</button></div>
+</header>
+<main>
+  <section class="hero"><div><div class="eyebrow">PATRIMÔNIO COMPARTILHADO</div><h1>O <em>BAÚ</em> VALDRIK</h1><p class="sub">Inventário, recursos e necessidades do nosso clã.</p></div><div class="hero-mark">ᛟ</div></section>
+  <section class="stats" id="stats"></section>
+  <section class="toolbar"><div><h2>Inventário</h2><p id="itemCount">Carregando itens…</p></div><div class="filters"><input id="search" placeholder="Buscar item…" aria-label="Buscar item"><select id="category" aria-label="Filtrar categoria"><option value="">Todas as categorias</option></select></div></section>
+  <section id="inventory" class="inventory"></section>
+  <section style="margin-top:48px"><div class="toolbar"><div><h2>Itens necessários</h2><p>Contribua para alcançar as metas do clã.</p></div></div><section id="neededPublic" class="inventory"><p>Carregando necessidades…</p></section></section>
+  <section id="adminPanel" class="item" hidden style="margin-top:35px">
+    <div class="admin-head"><div><strong id="userEmail"></strong><p id="roleLabel" class="hint"></p></div><button id="signOut" class="button ghost">Sair</button></div>
+    <div id="adminTools" hidden><h3>Atualizar quantidades do inventário</h3><div id="editList" class="edit-list"></div>
+      <h3>Autorizar responsável</h3><div class="filters"><input id="grantEmail" type="email" placeholder="E-mail cadastrado"><button id="grantRole" class="button primary">Autorizar</button></div>
+    </div>
+  </section>
+  <p id="message" class="message" role="status"></p>
+  <p class="footnote">CLÃ VALDRIK • LEALDADE NÃO SE PROMETE. SE DEMONSTRA.</p>
+</main>
+<dialog id="authDialog">
+  <div class="dialog-head"><div><p class="eyebrow">ÁREA RESTRITA</p><h2>Acesso ao clã</h2></div><button id="closeDialog" class="x" aria-label="Fechar">×</button></div>
+  <label>E-mail<input id="email" type="email" autocomplete="email" placeholder="seu@email.com"></label>
+  <label>Senha<input id="password" type="password" autocomplete="current-password" placeholder="Sua senha"></label>
+  <button id="signIn" class="button primary full">Entrar</button>
+  <button id="signUp" class="button ghost full">Criar conta</button>
+  <button id="reset" class="link-button">Esqueci minha senha</button>
+  <p id="authMessage" class="message"></p>
+</dialog>
+<script type="module" src="app.js"></script>
+</body></html>

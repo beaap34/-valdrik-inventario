@@ -1,0 +1,21 @@
+# Complemento do site Clã Valdrik
+
+## Arquivos
+- `bau.html`: página do Baú com inventário, busca, filtro, login e itens necessários.
+- `app.js`: JavaScript do Baú, separado corretamente do texto explicativo que estava misturado no arquivo antigo.
+- `needed_items.sql`: tabela e políticas de segurança para os itens necessários.
+
+## Como instalar
+1. Faça uma cópia de segurança dos arquivos atuais no GitHub.
+2. Envie `bau.html` para a raiz do repositório.
+3. Substitua o conteúdo de `app.js` pelo arquivo deste pacote.
+4. No Supabase, abra SQL Editor e execute `needed_items.sql`, depois de já ter executado `supabase.sql` e `admin.sql`.
+5. Confira se a URL e a chave pública do Supabase em `app.js` são as mesmas usadas em `admin.js`.
+6. Faça commit na branch `main` e aguarde a publicação do GitHub Pages.
+
+## Observação importante
+O código mantém o catálogo e as quantidades que já estão cadastrados na tabela `inventory` do Supabase. Não apaga nem recria os dados. O menu inicial já aponta para `bau.html` e `admin.html`.
+
+O login usa Supabase Auth. O cadastro de conta pode exigir confirmação por e-mail conforme as configurações do projeto. A recuperação de senha também depende do envio de e-mail configurado no Supabase.
+
+A tela de gerenciamento já existente continua sendo `admin.html`. Este pacote complementa o Baú; ele não substitui nem apaga o painel administrativo.
