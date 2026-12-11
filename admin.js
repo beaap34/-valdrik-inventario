@@ -12,6 +12,7 @@ let role = 'member';
 let perms = {};
 let canMembers = false;
 let canGoals = false;
+let canNeeded = false;
 let isAdmin = false;
 
 const say = t => {
@@ -61,6 +62,7 @@ async function init() {
 
   canMembers = isAdmin || !!perms.can_manage_members;
   canGoals = isAdmin || !!perms.can_manage_goals;
+  canNeeded = isAdmin || role === 'manager';
 
   $('status').textContent =
     `Conectado como ${user.email} • ${
@@ -68,7 +70,7 @@ async function init() {
       role === 'manager' ? 'Responsável' : 'Membro'
     }`;
 
-  if (!isAdmin && !canMembers && !canGoals) {
+  if (!isAdmin && !canMembers && !canGoals && !canNeeded) {
     say('Seu cargo não possui permissões para este painel.');
     return;
   }
@@ -77,13 +79,17 @@ async function init() {
   document.querySelector('[data-tab="members"]').hidden = !canMembers;
   document.querySelector('[data-tab="goals"]').hidden = !canGoals;
   document.querySelector('[data-tab="history"]').hidden = !isAdmin && !canMembers;
+  document.querySelector('[data-tab="needed"]').hidden = !canNeeded;
 
   $('members').hidden = !canMembers;
   $('goals').hidden = !canGoals;
+  $('needed').hidden = !canNeeded;
 
-  const firstTab = isAdmin ? 'members' : canMembers ? 'members' : 'goals';
+  const firstTab = isAdmin ? 'members' :
+    canMembers ? 'members' :
+    canGoals ? 'goals' : 'needed';
+
   showTab(firstTab);
-
   await refresh();
 }
 
@@ -99,6 +105,7 @@ function showTab(tab) {
 
 document.querySelectorAll('[data-tab]').forEach(button => {
   button.addEventListener('click', () => {
+    if (button.hidden) return;
     showTab(button.dataset.tab);
   });
 });
@@ -117,6 +124,7 @@ async function refresh() {
   let members = [];
   let goals = [];
   let history = [];
+  let needed = [];
 
   if (canMembers) {
     const { data, error } = await db
@@ -144,6 +152,20 @@ async function refresh() {
     }
 
     goals = data || [];
+  }
+
+  if (canNeeded) {
+    const { data, error } = await db
+      .from('needed_items')
+      .select('*')
+      .order('created_at', { ascending: false });
+
+    if (error) {
+      say(error.message);
+      return;
+    }
+
+    needed = data || [];
   }
 
   if (isAdmin || canMembers) {
@@ -244,6 +266,61 @@ async function refresh() {
     });
   }
 
+  if (canNeeded) {
+    $('neededList').innerHTML = needed.map(item => `
+      <div class="edit-row">
+        <span>
+          <strong>${esc(item.name)}</strong><br>
+          <small>
+            Necessário: ${item.quantity_needed}
+            • Arrecadado: ${item.quantity_collected}
+          </small><br>
+          <small>${esc(item.notes || '')}</small>
+        </span>
+        <div>
+          <input
+            type="number"
+            min="0"
+            max="${item.quantity_needed}"
+            value="${item.quantity_collected}"
+            id="collected-${item.id}"
+            aria-label="Quantidade arrecadada"
+          >
+          <button class="button ghost" data-save-needed="${item.id}">
+            Salvar
+          </button>
+        </div>
+      </div>
+    `).join('') || 'Nenhum item necessário cadastrado.';
+
+    document.querySelectorAll('[data-save-needed]').forEach(button => {
+      button.onclick = async () => {
+        const id = button.dataset.saveNeeded;
+        const item = needed.find(x => String(x.id) === String(id));
+        const quantity = Number($(`collected-${id}`).value);
+
+        if (!Number.isInteger(quantity) || quantity < 0 || quantity > item.quantity_needed) {
+          say('Informe uma quantidade válida, entre zero e o total necessário.');
+          return;
+        }
+
+        const { error } = await db
+          .from('needed_items')
+          .update({ quantity_collected: quantity })
+          .eq('id', id);
+
+        if (error) {
+          say(error.message);
+          return;
+        }
+
+        await log('Quantidade arrecadada atualizada', `${item.name}: ${quantity}`);
+        say('Quantidade atualizada.');
+        await refresh();
+      };
+    });
+  }
+
   if (isAdmin || canMembers) {
     $('historyList').innerHTML = history.map(item => `
       <div class="edit-row">
@@ -317,6 +394,46 @@ $('addGoal').onclick = async () => {
 
   await log('Meta criada', title);
   say('Meta criada.');
+  await refresh();
+};
+
+$('addNeeded').onclick = async () => {
+  if (!canNeeded) return;
+
+  const name = $('neededName').value.trim();
+  const quantity = Number($('neededQuantity').value);
+  const notes = $('neededNotes').value.trim();
+
+  if (!name) {
+    say('Informe o nome do item.');
+    return;
+  }
+
+  if (!Number.isInteger(quantity) || quantity <= 0) {
+    say('Informe uma quantidade necessária válida.');
+    return;
+  }
+
+  const { error } = await db.from('needed_items').insert({
+    name,
+    quantity_needed: quantity,
+    quantity_collected: 0,
+    notes: notes || null,
+    created_by: user.id
+  });
+
+  if (error) {
+    say(error.message);
+    return;
+  }
+
+  await log('Item necessário cadastrado', `${name}: ${quantity}`);
+
+  $('neededName').value = '';
+  $('neededQuantity').value = '1';
+  $('neededNotes').value = '';
+
+  say('Item necessário cadastrado.');
   await refresh();
 };
 
